@@ -1,6 +1,6 @@
 # WSVG
 
-一款 **wsvg 风格的 SVG 可视化编辑器**，基于 **Electron + Vue 3 + TypeScript + 原生 SVG** 构建。
+一款 **viso 风格的 SVG 可视化编辑器**，基于 **Electron + Vue 3 + TypeScript + 原生 SVG** 构建。
 
 > 画布与编辑器核心完全自研：选择、拖拽、缩放、旋转、连线、对齐分布、吸附、撤销/重做、剪贴板都直接在 SVG DOM 上实现，文档天然就是一份 SVG。
 
