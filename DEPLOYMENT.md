@@ -280,13 +280,13 @@ WSVG-Setup-0.1.exe /S /D=C:\Apps\WSVG
 | 打包时报 `Cannot find module electron` | Electron 未通过 onlyBuiltDependencies 安装 | 删除 `node_modules` 后 `pnpm install --no-frozen-lockfile` |
 | Windows 任务栏图标模糊 | logo.ico 缺多尺寸表示 | `pnpm icons` 重新生成 |
 | macOS 启动提示"已损坏" | 未代码签名 | `xattr -cr /Applications/WSVG.app` |
-| 打开旧 `.viso` 文件失败 | 0.1 已改为 `.wsvg` | 在 0.1 版用"导入 SVG"打开 |
+
 
 ---
 
 ## 8. 联系方式
 
-- **开发者**：北京中科软通科技有限责任公司
+- **开发者**：waysoft
 - **版本**：0.1
 
 更多使用细节见同目录下的 `USER_MANUAL.md`（使用手册）。
