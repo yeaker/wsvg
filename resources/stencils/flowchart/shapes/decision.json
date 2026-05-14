@@ -1,0 +1,12 @@
+{
+  "inherit": "polygon",
+  "attrs": {
+    "body": {
+      "fill": "#fff8e1",
+      "stroke": "#f0a020",
+      "strokeWidth": 1.5,
+      "refPoints": "0,0.5 0.5,0 1,0.5 0.5,1"
+    },
+    "label": { "text": "判断", "fill": "#2c3e50", "fontSize": 13 }
+  }
+}

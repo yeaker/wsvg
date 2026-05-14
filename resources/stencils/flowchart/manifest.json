@@ -1,0 +1,54 @@
+{
+  "id": "com.viso.flowchart",
+  "name": "流程图",
+  "version": "1.0.0",
+  "engines": { "viso": ">=0.0.1" },
+  "description": "ANSI 流程图常用形状",
+  "categories": [
+    { "id": "flow", "name": "流程图" }
+  ],
+  "shapes": [
+    {
+      "key": "terminator",
+      "name": "开始 / 结束",
+      "category": "flow",
+      "file": "shapes/terminator.json",
+      "defaultSize": { "width": 140, "height": 46 }
+    },
+    {
+      "key": "process",
+      "name": "过程",
+      "category": "flow",
+      "file": "shapes/process.json",
+      "defaultSize": { "width": 120, "height": 60 }
+    },
+    {
+      "key": "decision",
+      "name": "判断",
+      "category": "flow",
+      "file": "shapes/decision.json",
+      "defaultSize": { "width": 140, "height": 90 }
+    },
+    {
+      "key": "data",
+      "name": "数据",
+      "category": "flow",
+      "file": "shapes/data.json",
+      "defaultSize": { "width": 140, "height": 60 }
+    },
+    {
+      "key": "document",
+      "name": "文档",
+      "category": "flow",
+      "file": "shapes/document.json",
+      "defaultSize": { "width": 140, "height": 70 }
+    },
+    {
+      "key": "prep",
+      "name": "准备",
+      "category": "flow",
+      "file": "shapes/prep.json",
+      "defaultSize": { "width": 140, "height": 60 }
+    }
+  ]
+}

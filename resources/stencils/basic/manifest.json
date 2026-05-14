@@ -1,0 +1,54 @@
+{
+  "id": "com.viso.basic",
+  "name": "基础形状",
+  "version": "1.0.0",
+  "engines": { "viso": ">=0.0.1" },
+  "description": "常用几何形状与基础元素",
+  "categories": [
+    { "id": "basic", "name": "基础图形" }
+  ],
+  "shapes": [
+    {
+      "key": "rect",
+      "name": "矩形",
+      "category": "basic",
+      "file": "shapes/rect.json",
+      "defaultSize": { "width": 120, "height": 60 }
+    },
+    {
+      "key": "round-rect",
+      "name": "圆角矩形",
+      "category": "basic",
+      "file": "shapes/round-rect.json",
+      "defaultSize": { "width": 140, "height": 56 }
+    },
+    {
+      "key": "ellipse",
+      "name": "椭圆",
+      "category": "basic",
+      "file": "shapes/ellipse.json",
+      "defaultSize": { "width": 120, "height": 70 }
+    },
+    {
+      "key": "diamond",
+      "name": "菱形",
+      "category": "basic",
+      "file": "shapes/diamond.json",
+      "defaultSize": { "width": 120, "height": 80 }
+    },
+    {
+      "key": "triangle",
+      "name": "三角形",
+      "category": "basic",
+      "file": "shapes/triangle.json",
+      "defaultSize": { "width": 100, "height": 90 }
+    },
+    {
+      "key": "note",
+      "name": "便签",
+      "category": "basic",
+      "file": "shapes/note.json",
+      "defaultSize": { "width": 160, "height": 70 }
+    }
+  ]
+}

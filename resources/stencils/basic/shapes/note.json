@@ -1,0 +1,15 @@
+{
+  "inherit": "rect",
+  "attrs": {
+    "body": { "fill": "#fff9c4", "stroke": "#c9bc39", "strokeWidth": 1 },
+    "label": {
+      "text": "便签",
+      "fill": "#5b5427",
+      "fontSize": 13,
+      "refX": 10,
+      "refY": 10,
+      "textAnchor": "start",
+      "textVerticalAnchor": "top"
+    }
+  }
+}

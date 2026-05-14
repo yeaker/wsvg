@@ -1,0 +1,12 @@
+{
+  "inherit": "polygon",
+  "attrs": {
+    "body": {
+      "fill": "#f6ffed",
+      "stroke": "#52c41a",
+      "strokeWidth": 1.5,
+      "refPoints": "0.15,0 0.85,0 1,0.5 0.85,1 0.15,1 0,0.5"
+    },
+    "label": { "text": "准备", "fill": "#2c3e50", "fontSize": 13 }
+  }
+}

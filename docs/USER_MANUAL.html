@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WSVG 使用手册</title>
+  <style>
+    :root {
+      --accent: #409eff;
+      --text: #222;
+      --muted: #6a7480;
+      --border: #e1e1e1;
+      --code-bg: #f3f3f3;
+      --quote-bg: #f7faff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+                   'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      max-width: 880px;
+      margin: 32px auto;
+      padding: 0 32px 80px;
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 15px;
+      background: #ffffff;
+    }
+    h1 {
+      font-size: 30px;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 10px;
+      margin-top: 0;
+    }
+    h2 { font-size: 22px; margin-top: 36px; padding-top: 4px; }
+    h3 { font-size: 18px; margin-top: 26px; }
+    h4 { font-size: 16px; margin-top: 20px; color: #34495e; }
+    p  { margin: 10px 0; }
+    code {
+      background: var(--code-bg);
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-family: 'Consolas', 'Menlo', 'Cascadia Code', monospace;
+      font-size: 13px;
+    }
+    pre {
+      background: #f7f7f7;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      line-height: 1.55;
+      font-size: 13px;
+    }
+    pre code { background: transparent; padding: 0; }
+    table {
+      border-collapse: collapse;
+      margin: 14px 0;
+      max-width: 100%;
+      font-size: 14px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #f0f7ff; font-weight: 600; }
+    tbody tr:nth-child(2n) td { background: #fafbfc; }
+    blockquote {
+      border-left: 4px solid var(--accent);
+      background: var(--quote-bg);
+      margin: 14px 0;
+      padding: 10px 18px;
+      color: #34495e;
+      border-radius: 0 4px 4px 0;
+    }
+    ul, ol { padding-left: 28px; margin: 8px 0 12px; }
+    li { margin: 4px 0; }
+    a { color: #1976d2; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    strong { color: #1a2530; }
+    hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 32px 0;
+    }
+    /* Print stylesheet: tidy margins, hide nothing — everything is content. */
+    @media print {
+      body { max-width: none; margin: 0; padding: 16mm 18mm; font-size: 12pt; }
+      h1 { font-size: 22pt; }
+      h2 { font-size: 16pt; }
+      h3 { font-size: 13pt; }
+      pre, blockquote { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<h1>WSVG 使用手册</h1>
+<blockquote>版本 0.1 · 北京中科软通科技有限责任公司</blockquote>
+<p>WSVG 是一款基于原生 SVG 的轻量级可视化编辑器，用于绘制流程图、架构图、思维导图等图示。本手册介绍主要功能与操作方式。</p>
+<p>---</p>
+<h2>1. 界面概览</h2>
+<pre><code>
+┌──────────────────────────────────────────────────────────────┐
+│  工具栏 ：文件 / 历史 / 剪贴板（含格式刷）/ 层级 / 对齐 /     │
+│           分布 / 选择模式 / 缩放·定位                          │
+├──────────┬─────────────────────────────────┬─────────────────┤
+│ 形状库   │           画 布 区             │  右侧面板       │
+│（左侧）  │   （编辑、拖动、连线在此）     │   属性 / 图层 / │
+│          │                                 │   页面          │
+├──────────┴─────────────────────────────────┴─────────────────┤
+│  状态栏：版本号 / Electron / Chromium / Node                  │
+└──────────────────────────────────────────────────────────────┘
+</code></pre>
+<ul>
+<li><strong>左侧形状库</strong> — 基础图形 / 流程图 / 线条 / 箭头 四类内置 stencil，搜索框可快速过滤</li>
+<li><strong>画布区</strong> — 编辑工作区，支持平移 / 缩放 / 多页</li>
+<li><strong>右侧面板</strong> — 三个标签页：属性（编辑选中对象样式）、图层（管理图层）、页面（多页文档）</li>
+<li><strong>顶部工具栏</strong> — 全部命令的入口，会根据屏幕宽度自动换行</li>
+</ul>
+<p>---</p>
+<h2>2. 文件操作</h2>
+<table><thead>
+<tr><th>命令</th><th>快捷键</th><th>说明</th></tr>
+</thead><tbody>
+<tr><td>新建</td><td>Ctrl+N</td><td>新建一个空白文档</td></tr>
+<tr><td>打开</td><td>Ctrl+O</td><td>打开 <code>.wsvg</code> 文件（WSVG 原生格式）</td></tr>
+<tr><td>导入 SVG</td><td>—</td><td>把外部 <code>.svg</code> 文件载入画布编辑</td></tr>
+<tr><td>保存</td><td>Ctrl+S</td><td>保存到当前文件，未关联文件时弹出&quot;另存为&quot;</td></tr>
+<tr><td>另存为</td><td>Ctrl+Shift+S</td><td>另存为新文件</td></tr>
+<tr><td>导出 SVG（当前页）</td><td>—</td><td>导出当前页为标准 <code>.svg</code></td></tr>
+<tr><td>导出 PNG（当前页）</td><td>—</td><td>导出当前页为高分辨率 PNG（2× retina）</td></tr>
+<tr><td>导出 PDF（当前页）</td><td>—</td><td>导出当前页为 PDF</td></tr>
+<tr><td>导出 PDF（全部页）</td><td>—</td><td>把每一页拼接成一份多页 PDF</td></tr>
+</tbody></table>
+<p><strong><code>.wsvg</code> 文件本质就是一份带 WSVG 元信息的 SVG</strong>，可以用任意 SVG 浏览器打开查看（多页时只显示首页）。</p>
+<p><strong>未保存提醒</strong>：编辑后未保存时，关闭窗口、菜单&quot;退出&quot;、Alt+F4 都会先弹出确认对话框。</p>
+<p>---</p>
+<h2>3. 形状操作</h2>
+<h3>3.1 插入形状</h3>
+<ul>
+<li><strong>拖入</strong>：从左侧形状库把形状卡片拖到画布任意位置</li>
+<li><strong>双击</strong>：在形状库的形状卡片上双击，自动插入到画布中心</li>
+<li>新插入的形状会自动落到当前活跃图层（见图层面板）</li>
+</ul>
+<h3>3.2 选择</h3>
+<table><thead>
+<tr><th>操作</th><th>效果</th></tr>
+</thead><tbody>
+<tr><td>单击图形</td><td>选中该图形</td></tr>
+<tr><td>Shift + 单击</td><td>增减选中状态（多选切换）</td></tr>
+<tr><td>鼠标左键拖框</td><td>圈选</td></tr>
+<tr><td>Shift + 拖框</td><td>在已选基础上叠加（连续圈选）</td></tr>
+<tr><td>单击空白</td><td>取消选择</td></tr>
+</tbody></table>
+<p><strong>圈选模式</strong>（工具栏右侧&quot;全包 / 半包&quot;按钮）：</p>
+<ul>
+<li><strong>全包（默认）</strong>：只选中完全包含在框内的对象（蓝色实线框）</li>
+<li><strong>半包</strong>：选中所有与框相交的对象（绿色虚线框）</li>
+</ul>
+<h3>3.3 移动</h3>
+<ul>
+<li>选中后直接拖动，可单选也可多选</li>
+<li>拖动时如超出画布会<strong>自动扩展画布</strong></li>
+<li>松开鼠标后画布自动收紧到内容范围 + 40px 边距</li>
+<li>选中节点 + 关联连线一起拖动时，连线及自由端点会同步跟随</li>
+</ul>
+<h3>3.4 缩放与旋转</h3>
+<p>选中图形后周围出现 8 个蓝色控点和 1 个绿色旋转控点：</p>
+<ul>
+<li><strong>拖角控点（NW/NE/SW/SE）</strong> — 自由缩放</li>
+<li><strong>拖边控点（N/E/S/W）</strong> — 单方向缩放</li>
+<li><strong>拖绿色圆形旋转控点</strong> — 围绕中心旋转</li>
+<li><strong>Shift + 拖角</strong> — 锁定纵横比等比缩放</li>
+<li><strong>Alt + 拖任意控点</strong> — 从中心对称缩放（两边同时变化）</li>
+<li><strong>Shift + 旋转</strong> — 15° 步进</li>
+</ul>
+<h3>3.5 复制 / 剪切 / 粘贴 / 再制 / 删除</h3>
+<table><thead>
+<tr><th>命令</th><th>快捷键</th></tr>
+</thead><tbody>
+<tr><td>复制</td><td>Ctrl+C</td></tr>
+<tr><td>剪切</td><td>Ctrl+X</td></tr>
+<tr><td>粘贴</td><td>Ctrl+V</td></tr>
+<tr><td>再制（复制+粘贴一步到位）</td><td>Ctrl+D</td></tr>
+<tr><td>删除</td><td>Delete</td></tr>
+</tbody></table>
+<h3>3.6 撤销 / 重做</h3>
+<table><thead>
+<tr><th>命令</th><th>快捷键</th></tr>
+</thead><tbody>
+<tr><td>撤销</td><td>Ctrl+Z</td></tr>
+<tr><td>重做</td><td>Ctrl+Y / Ctrl+Shift+Z</td></tr>
+</tbody></table>
+<p>所有画布编辑（移动、缩放、连线、属性变更等）都会进入历史栈。</p>
+<p>---</p>
+<h2>4. 连线</h2>
+<h3>4.1 创建连线</h3>
+<ol>
+<li>鼠标移到节点上 → 节点四边出现蓝色端口圆点</li>
+<li>在端口上按下并拖到目标节点 → 自动吸附到目标节点最近的边</li>
+<li>拖到空白处 → 端点保持自由（未粘连任何节点）</li>
+</ol>
+<h3>4.2 连线样式</h3>
+<p>选中连线后，右侧&quot;属性&quot;面板的&quot;连线&quot;区可切换：</p>
+<ul>
+<li><strong>直线</strong> — 直接 src → dst</li>
+<li><strong>折线</strong>（默认） — 90° 直角路由</li>
+<li><strong>曲线</strong> — 平滑贝塞尔</li>
+</ul>
+<h3>4.3 多段连线（顶点）</h3>
+<ul>
+<li>选中连线后，每段中点显示蓝色 <strong>+</strong> 按钮</li>
+<li>点击 <strong>+</strong> 在该位置插入一个顶点</li>
+<li>拖动蓝色顶点圆点调整位置</li>
+<li>右键顶点圆点删除该顶点</li>
+<li>在属性面板&quot;顶点&quot;行点&quot;清除&quot;可移除全部顶点</li>
+</ul>
+<h3>4.4 端点粘连 / 断开</h3>
+<ul>
+<li>连线两端的绿色端点圆点：<strong>实心</strong>=粘连节点；<strong>空心</strong>=自由端点</li>
+<li><strong>拖动端点到节点上</strong> → 自动粘连</li>
+<li><strong>拖动端点到空白</strong> → 解除粘连，变为自由端点</li>
+<li>属性面板&quot;起点 / 终点&quot;右侧的&quot;断开&quot;按钮可一键解除粘连</li>
+</ul>
+<p>粘连端点会自动跟随节点移动；自由端点则固定在原位置。</p>
+<p>---</p>
+<h2>5. 属性编辑</h2>
+<p>选中对象后，右侧&quot;属性&quot;面板可编辑：</p>
+<ul>
+<li><strong>元素</strong>：标签名、ID</li>
+<li><strong>几何</strong>：x / y / 宽 / 高 / cx / cy / r / rx / ry（按图形类型动态显示）</li>
+<li><strong>样式</strong>：填充色、描边色、线宽、虚线、不透明度</li>
+<li><strong>文本</strong>（仅 text 元素）：内容、字号、字体、对齐方式（左/中/右）</li>
+<li><strong>连线</strong>（仅连线）：路由样式、起终点粘连状态、顶点数量</li>
+</ul>
+<h3>5.1 格式刷 🖌</h3>
+<p>复制一个对象的全部样式（不含几何）应用到其他对象：</p>
+<ol>
+<li>选中样式来源对象</li>
+<li>单击工具栏&quot;格式刷&quot;按钮 → 光标变 ➕</li>
+<li>点击目标对象 → 样式被刷上，自动退出</li>
+</ol>
+<p><strong>连续刷</strong>：双击格式刷按钮进入连续模式，可点击多个目标依次刷上；按 <strong>ESC</strong> 退出。</p>
+<p>复制的属性包括：fill / stroke / stroke-width / stroke-dasharray / opacity / font-family / font-size / text-anchor / marker-start/mid/end 等。</p>
+<p>---</p>
+<h2>6. 排列与布局</h2>
+<h3>6.1 层级（Z 轴）</h3>
+<p>选中对象后：</p>
+<ul>
+<li><strong>置顶</strong> — 把对象移到当前图层最上方</li>
+<li><strong>置底</strong> — 移到当前图层最下方</li>
+</ul>
+<h3>6.2 对齐</h3>
+<p>选中 ≥ 2 个对象后：</p>
+<ul>
+<li>左对齐 / 水平居中 / 右对齐</li>
+<li>顶对齐 / 垂直居中 / 底对齐</li>
+</ul>
+<h3>6.3 分布</h3>
+<p>选中 ≥ 3 个对象后：</p>
+<ul>
+<li>水平等距分布</li>
+<li>垂直等距分布</li>
+</ul>
+<p>---</p>
+<h2>7. 多图层</h2>
+<p>右侧&quot;图层&quot;面板：</p>
+<ul>
+<li><strong>新建</strong> — 在当前页面新建图层（会自动设为活跃图层）</li>
+<li><strong>点击图层名</strong> — 设为活跃图层（蓝色高亮 + 左侧蓝色色条），后续插入的形状都会落到这层</li>
+<li><strong>眼睛图标 👁</strong> — 切换图层显示 / 隐藏</li>
+<li><strong>移动图标 ⇪</strong> — 把当前选中的对象批量移动到此层</li>
+<li><strong>双击图层名</strong> — 重命名</li>
+<li><strong>删除图标 ✕</strong> — 删除图层（最后一个图层不可删）</li>
+</ul>
+<p>---</p>
+<h2>8. 多页文档</h2>
+<p>右侧&quot;页面&quot;面板：</p>
+<ul>
+<li><strong>新建</strong> — 新建一页空白画布</li>
+<li><strong>单击页名</strong> — 切换到该页（自动保存当前页的缩放/平移状态）</li>
+<li><strong>再次切回</strong> — 恢复离开时的视图位置</li>
+<li><strong>双击页名</strong> — 重命名</li>
+<li><strong>删除</strong> — 移除该页（最后一页不可删）</li>
+</ul>
+<p>---</p>
+<h2>9. 视图与定位</h2>
+<p>工具栏右下区域：</p>
+<table><thead>
+<tr><th>命令</th><th>快捷键</th><th>说明</th></tr>
+</thead><tbody>
+<tr><td>缩小</td><td>Ctrl+-</td><td></td></tr>
+<tr><td>放大</td><td>Ctrl+=</td><td></td></tr>
+<tr><td>实际大小</td><td>Ctrl+0</td><td>100% 缩放</td></tr>
+<tr><td>适应屏幕 ⛶</td><td>Ctrl+1</td><td>把所有内容缩放到刚好显示在视口中</td></tr>
+<tr><td>定位到选中 ⊙</td><td>—</td><td>把选中对象居中显示，自动调整缩放</td></tr>
+</tbody></table>
+<p><strong>鼠标操作：</strong></p>
+<ul>
+<li><strong>滚轮</strong> — 缩放（以鼠标位置为中心）</li>
+<li><strong>Alt + 拖动空白</strong> — 平移画布</li>
+</ul>
+<p>---</p>
+<h2>10. 快捷键速查</h2>
+<table><thead>
+<tr><th>类别</th><th>快捷键</th><th>命令</th></tr>
+</thead><tbody>
+<tr><td>文件</td><td>Ctrl+N / O / S / Shift+S</td><td>新建 / 打开 / 保存 / 另存为</td></tr>
+<tr><td>编辑</td><td>Ctrl+Z / Y / C / X / V / D</td><td>撤销 / 重做 / 复制 / 剪切 / 粘贴 / 再制</td></tr>
+<tr><td>编辑</td><td>Delete</td><td>删除选中</td></tr>
+<tr><td>编辑</td><td>Ctrl+A</td><td>全选</td></tr>
+<tr><td>视图</td><td>Ctrl+= / - / 0 / 1</td><td>放大 / 缩小 / 实际大小 / 适应屏幕</td></tr>
+<tr><td>选择</td><td>Shift + 单击</td><td>多选切换</td></tr>
+<tr><td>选择</td><td>Shift + 拖框</td><td>叠加圈选</td></tr>
+<tr><td>缩放</td><td>Shift + 拖角</td><td>锁定纵横比</td></tr>
+<tr><td>缩放</td><td>Alt + 拖控点</td><td>中心对称缩放</td></tr>
+<tr><td>旋转</td><td>Shift + 拖旋转控点</td><td>15° 步进</td></tr>
+<tr><td>格式刷</td><td>ESC</td><td>退出格式刷连续模式</td></tr>
+</tbody></table>
+<p>---</p>
+<h2>11. 常见问题</h2>
+<p><strong>Q：拖动节点时画布越来越大怎么办？</strong> A：松开鼠标后画布会自动收紧到刚好包住所有内容 + 40px 边距，不会无限扩张。如果想强制收缩，点击工具栏&quot;适应屏幕&quot;。</p>
+<p><strong>Q：导出的 SVG 文件能在浏览器打开吗？</strong> A：能。<code>.wsvg</code> 文件就是带 WSVG 元信息的标准 SVG。多页文档在浏览器打开时只显示首页。</p>
+<p><strong>Q：可以打开普通 SVG 文件吗？</strong> A：可以。&quot;打开&quot;只接受 <code>.wsvg</code> 格式；要载入普通 SVG，请用工具栏的&quot;导入 SVG&quot;。</p>
+<p><strong>Q：连线的箭头不见了？</strong> A：编辑器在每次拖动后会自动刷新箭头标记，正常使用不会丢失。如果遇到，可尝试微调连线让其重新渲染。</p>
+<p><strong>Q：图层有什么用？</strong> A：用于把同一页面的对象按用途分组管理（背景、节点、标注等），可独立显示 / 隐藏。新插入的形状会落到当前活跃图层（蓝色高亮的那层）。</p>
+<p>---</p>
+<h2>12. 反馈与支持</h2>
+<p>如有问题或建议，请联系：<strong>北京中科软通科技有限责任公司</strong></p>
+<p>更多资料：参见同目录下的 <code>DEPLOYMENT.md</code>（安装部署说明）。</p>
+</body>
+</html>

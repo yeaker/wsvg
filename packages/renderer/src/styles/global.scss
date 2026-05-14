@@ -1,0 +1,79 @@
+:root {
+  --viso-bg: #1e1e1e;
+  --viso-panel-bg: #252526;
+  --viso-panel-border: #333;
+  --viso-canvas-bg: #f5f6f8;
+  --viso-text: #e7e7e7;
+  --viso-text-muted: #9aa0a6;
+  --viso-accent: #409eff;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: var(--viso-bg);
+  color: var(--viso-text);
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', sans-serif;
+  font-size: 13px;
+  user-select: none;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+/* Global cursor overrides while a transform gesture is active. Set by the
+ * transform tool on document.body so the cursor stays consistent even when
+ * the pointer leaves the overlay handle (pointer-capture pins events but
+ * doesn't pin the cursor). */
+body.viso-rotating,
+body.viso-rotating * {
+  cursor: grabbing !important;
+}
+
+/* During a resize gesture pin every element's cursor to whichever resize
+ * direction the handle dictates, read from the body's data attribute. This
+ * stops the cursor from flickering back to default as the pointer crosses
+ * between overlay / canvas / outside the viewport. */
+body.viso-resizing[data-viso-resize-cursor='nwse-resize'],
+body.viso-resizing[data-viso-resize-cursor='nwse-resize'] * {
+  cursor: nwse-resize !important;
+}
+
+body.viso-resizing[data-viso-resize-cursor='nesw-resize'],
+body.viso-resizing[data-viso-resize-cursor='nesw-resize'] * {
+  cursor: nesw-resize !important;
+}
+
+body.viso-resizing[data-viso-resize-cursor='ns-resize'],
+body.viso-resizing[data-viso-resize-cursor='ns-resize'] * {
+  cursor: ns-resize !important;
+}
+
+body.viso-resizing[data-viso-resize-cursor='ew-resize'],
+body.viso-resizing[data-viso-resize-cursor='ew-resize'] * {
+  cursor: ew-resize !important;
+}
+
+/* Format-painter mode: a brush-shaped cursor over the whole workspace so
+ * users remember they're about to paint a target instead of selecting it.
+ * The PNG isn't bundled — fall back to the closest standard cursor. */
+body.viso-format-painting,
+body.viso-format-painting * {
+  cursor: copy !important;
+}

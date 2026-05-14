@@ -1,0 +1,17 @@
+{
+  "name": "@viso/main",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.cjs",
+  "dependencies": {
+    "@viso/shared": "workspace:*",
+    "electron-store": "^10.0.0",
+    "electron-updater": "^6.3.9",
+    "fflate": "^0.8.2",
+    "pdf-lib": "^1.17.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0"
+  }
+}

@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WSVG 安装部署说明</title>
+  <style>
+    :root {
+      --accent: #409eff;
+      --text: #222;
+      --muted: #6a7480;
+      --border: #e1e1e1;
+      --code-bg: #f3f3f3;
+      --quote-bg: #f7faff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+                   'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      max-width: 880px;
+      margin: 32px auto;
+      padding: 0 32px 80px;
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 15px;
+      background: #ffffff;
+    }
+    h1 {
+      font-size: 30px;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 10px;
+      margin-top: 0;
+    }
+    h2 { font-size: 22px; margin-top: 36px; padding-top: 4px; }
+    h3 { font-size: 18px; margin-top: 26px; }
+    h4 { font-size: 16px; margin-top: 20px; color: #34495e; }
+    p  { margin: 10px 0; }
+    code {
+      background: var(--code-bg);
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-family: 'Consolas', 'Menlo', 'Cascadia Code', monospace;
+      font-size: 13px;
+    }
+    pre {
+      background: #f7f7f7;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      line-height: 1.55;
+      font-size: 13px;
+    }
+    pre code { background: transparent; padding: 0; }
+    table {
+      border-collapse: collapse;
+      margin: 14px 0;
+      max-width: 100%;
+      font-size: 14px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #f0f7ff; font-weight: 600; }
+    tbody tr:nth-child(2n) td { background: #fafbfc; }
+    blockquote {
+      border-left: 4px solid var(--accent);
+      background: var(--quote-bg);
+      margin: 14px 0;
+      padding: 10px 18px;
+      color: #34495e;
+      border-radius: 0 4px 4px 0;
+    }
+    ul, ol { padding-left: 28px; margin: 8px 0 12px; }
+    li { margin: 4px 0; }
+    a { color: #1976d2; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    strong { color: #1a2530; }
+    hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 32px 0;
+    }
+    /* Print stylesheet: tidy margins, hide nothing — everything is content. */
+    @media print {
+      body { max-width: none; margin: 0; padding: 16mm 18mm; font-size: 12pt; }
+      h1 { font-size: 22pt; }
+      h2 { font-size: 16pt; }
+      h3 { font-size: 13pt; }
+      pre, blockquote { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<h1>WSVG 安装部署说明</h1>
+<blockquote>版本 0.1 · 北京中科软通科技有限责任公司</blockquote>
+<p>本文档介绍 WSVG 的两种使用方式：</p>
+<ol>
+<li><strong>终端用户</strong>：直接安装预编译的安装包（<code>.exe</code> / <code>.dmg</code> / <code>.AppImage</code>）即可</li>
+<li><strong>开发者</strong>：从源码克隆、安装依赖、本地运行或自行打包</li>
+</ol>
+<p>---</p>
+<h2>1. 系统要求</h2>
+<table><thead>
+<tr><th>平台</th><th>最低版本</th><th>推荐版本</th></tr>
+</thead><tbody>
+<tr><td>Windows</td><td>10 (1809) 64-bit</td><td>11</td></tr>
+<tr><td>macOS</td><td>13 (Ventura)</td><td>14+</td></tr>
+<tr><td>Linux</td><td>Ubuntu 22.04 / 同等 glibc 2.31+</td><td>—</td></tr>
+</tbody></table>
+<p><strong>硬件建议：</strong> 4 GB 内存以上，500 MB 可用磁盘空间。</p>
+<p>---</p>
+<h2>2. 终端用户安装</h2>
+<h3>2.1 Windows</h3>
+<ol>
+<li>下载 <code>WSVG-Setup-0.1.exe</code></li>
+<li>双击运行安装程序</li>
+<li>安装向导：</li>
+<p>   - 同意许可协议    - 选择安装目录（默认 <code>C:\Program Files\WSVG</code>）    - 勾选&quot;创建桌面快捷方式&quot; / &quot;创建开始菜单项&quot;</p>
+<li>完成后从开始菜单或桌面图标启动</li>
+</ol>
+<p><strong>首次启动</strong>会自动关联 <code>.wsvg</code> 文件类型，之后双击 <code>.wsvg</code> 文件即可用 WSVG 打开。</p>
+<p><strong>卸载</strong>：通过 Windows 设置 → 应用 → WSVG → 卸载。</p>
+<h3>2.2 macOS</h3>
+<ol>
+<li>下载 <code>WSVG-0.1.dmg</code>（或 <code>WSVG-0.1.zip</code>）</li>
+<li>双击挂载 DMG</li>
+<li>把 <code>WSVG.app</code> 拖入 <code>应用程序</code> 文件夹</li>
+<li>首次启动若提示&quot;无法打开，因为来自身份不明的开发者&quot;，请：</li>
+<p>   - 系统偏好设置 → 安全与隐私 → 通用 → 点击&quot;仍要打开&quot;    - 或在终端运行 <code>xattr -cr /Applications/WSVG.app</code> 解除隔离</p>
+</ol>
+<h3>2.3 Linux</h3>
+<p>下载 <code>WSVG-0.1.AppImage</code>，授权可执行并运行：</p>
+<pre><code>
+chmod +x WSVG-0.1.AppImage
+./WSVG-0.1.AppImage
+</code></pre>
+<p>建议把 AppImage 放到 <code>~/.local/bin/</code> 并通过 AppImageLauncher 集成到桌面菜单。</p>
+<p>---</p>
+<h2>3. 开发者：从源码运行</h2>
+<h3>3.1 准备环境</h3>
+<table><thead>
+<tr><th>依赖</th><th>版本</th><th>安装方式</th></tr>
+</thead><tbody>
+<tr><td>Node.js</td><td>≥ 20，推荐 22 LTS</td><td>https://nodejs.org/</td></tr>
+<tr><td>pnpm</td><td>≥ 9</td><td><code>npm install -g pnpm</code></td></tr>
+<tr><td>Git</td><td>任意现代版本</td><td>系统包管理器</td></tr>
+</tbody></table>
+<p><strong>Windows 额外</strong>：建议安装 <code>windows-build-tools</code> 或 Visual Studio Build Tools（编译 native 依赖用）。</p>
+<h3>3.2 获取源码</h3>
+<pre><code>
+git clone &lt;仓库地址&gt;
+cd svg
+</code></pre>
+<h3>3.3 安装依赖</h3>
+<pre><code>
+pnpm install
+</code></pre>
+<p>首次安装会下载 Electron 33（~120 MB）、Vite、Vue、Element Plus 等。</p>
+<h3>3.4 开发模式运行</h3>
+<pre><code>
+pnpm dev
+</code></pre>
+<p>此命令会：</p>
+<ol>
+<li>启动 electron-vite 的 dev server（HMR 模式）</li>
+<li>编译 main / preload / renderer 三个进程</li>
+<li>启动 Electron 主窗口</li>
+</ol>
+<blockquote>⚠️ 在 VSCode / Trae 集成终端中运行时，父进程会注入 <code>ELECTRON_RUN_AS_NODE=1</code></blockquote>
+<blockquote>等变量，会强制子 Electron 降级为 Node 模式。<code>scripts/dev.mjs</code> 已自动清除这些变量，</blockquote>
+<blockquote>请始终通过 <code>pnpm dev</code> 启动，不要直接调用 <code>electron-vite dev</code>。</blockquote>
+<p><strong>热更新</strong>：修改 renderer 代码会自动刷新；修改 main / preload 代码需要重启 WSVG（<code>Ctrl+C</code> 后再 <code>pnpm dev</code>）。</p>
+<h3>3.5 类型检查与测试</h3>
+<pre><code>
+pnpm typecheck         # 三个工程的 TypeScript 检查
+pnpm typecheck:node    # 仅 main + shared
+pnpm typecheck:web     # 仅 renderer
+pnpm test              # 运行单元测试（vitest）
+pnpm test:watch        # 测试 watch 模式
+pnpm lint              # ESLint 检查
+pnpm format            # Prettier 格式化
+</code></pre>
+<h3>3.6 项目结构</h3>
+<pre><code>
+viso/
+├─ packages/
+│  ├─ shared/    # 共享类型、IPC 通道常量、Zod schema
+│  ├─ main/      # Electron 主进程 + preload + IPC handlers
+│  └─ renderer/  # Vue 3 应用（画布核心、UI 面板、状态）
+├─ resources/stencils/   # 内置 stencil 资源
+├─ build/                # 打包资源（icon、entitlements）
+│  ├─ logo.png
+│  ├─ logo.ico           # 由 pnpm icons 自动生成
+│  └─ entitlements.mac.plist
+├─ scripts/
+│  ├─ dev.mjs            # 启动包装（清除 Electron 干扰变量）
+│  └─ build-icons.mjs    # 把 logo.png 转成多尺寸 logo.ico
+├─ tests/unit/           # vitest 用例
+├─ electron.vite.config.ts
+├─ electron-builder.yml  # 打包配置
+└─ pnpm-workspace.yaml
+</code></pre>
+<p>---</p>
+<h2>4. 打包发布</h2>
+<h3>4.1 准备图标</h3>
+<p>如果替换了 <code>build/logo.png</code>，需要重新生成 Windows 的多尺寸 <code>.ico</code>：</p>
+<pre><code>
+pnpm icons
+</code></pre>
+<p>该命令调 <code>scripts/build-icons.mjs</code>，把 PNG 转成包含 16/24/32/48/64/128/256 全套尺寸的 <code>build/logo.ico</code>，确保 Windows 任务栏、开始菜单、安装器图标都清晰。</p>
+<h3>4.2 平台特定打包</h3>
+<pre><code>
+pnpm build:win      # Windows NSIS 安装包
+pnpm build:mac      # macOS DMG + ZIP
+pnpm build:linux    # Linux AppImage
+</code></pre>
+<p>每条命令实际包含两步：</p>
+<ol>
+<li><code>electron-vite build</code> — 编译 main / preload / renderer 到 <code>out/</code></li>
+<li><code>electron-builder --[win|mac|linux]</code> — 把 <code>out/</code> + Electron 二进制打包成最终安装包</li>
+</ol>
+<p>构建产物输出到 <code>release/</code> 目录：</p>
+<pre><code>
+release/
+├─ WSVG-Setup-0.1.exe                  # Windows NSIS
+├─ WSVG-0.1.dmg                        # macOS
+├─ WSVG-0.1-mac.zip                    # macOS（应用商店外分发用）
+└─ WSVG-0.1.AppImage                   # Linux
+</code></pre>
+<h3>4.3 NSIS 配置</h3>
+<p><a href="electron-builder.yml" target="_blank" rel="noopener">electron-builder.yml</a> 的 <code>nsis</code> 段：</p>
+<pre><code>
+nsis:
+  oneClick: false                       # 显示安装向导（不是一键安装）
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+</code></pre>
+<p>如需修改：编辑该文件后重新运行 <code>pnpm build:win</code>。</p>
+<h3>4.4 文件关联</h3>
+<p><a href="electron-builder.yml" target="_blank" rel="noopener">electron-builder.yml</a> 中已配置：</p>
+<pre><code>
+fileAssociations:
+  - ext: wsvg
+    name: WSVG Document
+    role: Editor
+</code></pre>
+<p>安装后双击 <code>.wsvg</code> 文件会自动用 WSVG 打开。</p>
+<h3>4.5 代码签名（生产环境必做）</h3>
+<p><strong>Windows</strong>：申请 EV / OV 代码签名证书后，配置环境变量：</p>
+<pre><code>
+set CSC_LINK=path/to/cert.pfx
+set CSC_KEY_PASSWORD=your_password
+pnpm build:win
+</code></pre>
+<p><strong>macOS</strong>：申请 Apple Developer ID 后：</p>
+<pre><code>
+export CSC_LINK=path/to/DeveloperID.p12
+export CSC_KEY_PASSWORD=your_password
+export APPLE_ID=you@example.com
+export APPLE_APP_SPECIFIC_PASSWORD=xxxx-xxxx-xxxx-xxxx
+pnpm build:mac
+</code></pre>
+<p>electron-builder 会自动调用 <code>notarytool</code> 进行公证。</p>
+<p>---</p>
+<h2>5. 部署到企业内网</h2>
+<h3>5.1 离线安装</h3>
+<p>打包出的安装包是<strong>全离线</strong>的，不需要联网。直接把 <code>.exe</code> / <code>.dmg</code> 复制到目标机器执行即可。</p>
+<h3>5.2 静默安装（批量部署）</h3>
+<p>Windows NSIS 支持静默安装：</p>
+<pre><code>
+WSVG-Setup-0.1.exe /S /D=C:\Apps\WSVG
+</code></pre>
+<ul>
+<li><code>/S</code> — 无人值守静默模式</li>
+<li><code>/D=...</code> — 指定安装目录（必须放最后）</li>
+</ul>
+<p>可结合 SCCM / Intune / 域 GPO 推送。</p>
+<h3>5.3 自定义配置（可选）</h3>
+<p>如果需要为企业部署定制：</p>
+<ul>
+<li><strong>默认模板</strong> — 把企业图标 / 流程模板放到 <code>resources/stencils/</code>，重新打包</li>
+<li><strong>应用名 / 包名</strong> — 修改 <a href="package.json" target="_blank" rel="noopener">package.json</a> 的 <code>description</code> + <a href="packages/shared/src/constants.ts" target="_blank" rel="noopener">packages/shared/src/constants.ts</a> 的 <code>APP_NAME</code> + <a href="electron-builder.yml" target="_blank" rel="noopener">electron-builder.yml</a> 的 <code>productName / appId</code></li>
+<li><strong>logo 替换</strong> — 把 <code>build/logo.png</code> 换成新图，运行 <code>pnpm icons</code> 重新生成 ico</li>
+</ul>
+<p>---</p>
+<h2>6. 升级</h2>
+<h3>6.1 终端用户</h3>
+<p>下载新版本安装包覆盖安装即可。用户文档默认保存在系统文档目录，不会被升级清除。</p>
+<h3>6.2 自动更新（可选）</h3>
+<p>项目已集成 <code>electron-updater</code>。生产部署如需启用：</p>
+<ol>
+<li>配置 <a href="electron-builder.yml" target="_blank" rel="noopener">electron-builder.yml</a> 的 <code>publish</code> 段，指向企业内部更新服务器或 GitHub Releases</li>
+<li>在主进程加入自动检查更新的代码</li>
+</ol>
+<p>详见 <a href="https://www.electron.build/auto-update" target="_blank" rel="noopener">electron-updater 官方文档</a>。</p>
+<p>---</p>
+<h2>7. 故障排查</h2>
+<table><thead>
+<tr><th>现象</th><th>可能原因</th><th>解决方法</th></tr>
+</thead><tbody>
+<tr><td><code>pnpm dev</code> 启动后窗口不显示</td><td>Electron 被父进程拦截</td><td>关闭集成终端，用独立终端运行</td></tr>
+<tr><td>打包时报 <code>Cannot find module electron</code></td><td>Electron 未通过 onlyBuiltDependencies 安装</td><td>删除 <code>node_modules</code> 后 <code>pnpm install --no-frozen-lockfile</code></td></tr>
+<tr><td>Windows 任务栏图标模糊</td><td>logo.ico 缺多尺寸表示</td><td><code>pnpm icons</code> 重新生成</td></tr>
+<tr><td>macOS 启动提示&quot;已损坏&quot;</td><td>未代码签名</td><td><code>xattr -cr /Applications/WSVG.app</code></td></tr>
+<tr><td>打开旧 <code>.viso</code> 文件失败</td><td>0.1 已改为 <code>.wsvg</code></td><td>在 0.1 版用&quot;导入 SVG&quot;打开</td></tr>
+</tbody></table>
+<p>---</p>
+<h2>8. 联系方式</h2>
+<ul>
+<li><strong>开发者</strong>：北京中科软通科技有限责任公司</li>
+<li><strong>版本</strong>：0.1</li>
+</ul>
+<p>更多使用细节见同目录下的 <code>USER_MANUAL.md</code>（使用手册）。</p>
+</body>
+</html>

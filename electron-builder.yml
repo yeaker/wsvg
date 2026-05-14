@@ -1,0 +1,47 @@
+appId: com.wsvg.app
+productName: WSVG
+directories:
+  output: release
+  buildResources: build
+files:
+  - out/**/*
+  - package.json
+extraResources:
+  - from: resources/stencils
+    to: stencils
+  - from: docs
+    to: docs
+    filter:
+      - '*.html'
+fileAssociations:
+  - ext: wsvg
+    name: WSVG Document
+    description: WSVG Diagram File
+    role: Editor
+win:
+  target:
+    - nsis
+  artifactName: ${productName}-Setup-${version}.${ext}
+  # Multi-size .ico keeps the taskbar / start-menu / installer icons sharp
+  # at every Windows surface size (run `pnpm icons` to regenerate from
+  # `build/logo.png`).
+  icon: build/logo.ico
+mac:
+  target:
+    - dmg
+    - zip
+  category: public.app-category.graphics-design
+  hardenedRuntime: true
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.plist
+  icon: build/logo.png
+linux:
+  target:
+    - AppImage
+  category: Graphics
+  icon: build/logo.png
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true

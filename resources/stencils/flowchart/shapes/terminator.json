@@ -1,0 +1,7 @@
+{
+  "inherit": "rect",
+  "attrs": {
+    "body": { "fill": "#e6f4ff", "stroke": "#409eff", "strokeWidth": 1.5, "rx": 23, "ry": 23 },
+    "label": { "text": "开始 / 结束", "fill": "#2c3e50", "fontSize": 13 }
+  }
+}

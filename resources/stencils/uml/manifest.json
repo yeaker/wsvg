@@ -1,0 +1,47 @@
+{
+  "id": "com.viso.uml",
+  "name": "UML",
+  "version": "1.0.0",
+  "engines": { "viso": ">=0.0.1" },
+  "description": "UML 类图与用例图基础",
+  "categories": [
+    { "id": "uml", "name": "UML" }
+  ],
+  "shapes": [
+    {
+      "key": "class",
+      "name": "类",
+      "category": "uml",
+      "file": "shapes/class.json",
+      "defaultSize": { "width": 160, "height": 90 }
+    },
+    {
+      "key": "interface",
+      "name": "接口",
+      "category": "uml",
+      "file": "shapes/interface.json",
+      "defaultSize": { "width": 160, "height": 70 }
+    },
+    {
+      "key": "actor",
+      "name": "参与者",
+      "category": "uml",
+      "file": "shapes/actor.json",
+      "defaultSize": { "width": 60, "height": 100 }
+    },
+    {
+      "key": "use-case",
+      "name": "用例",
+      "category": "uml",
+      "file": "shapes/use-case.json",
+      "defaultSize": { "width": 140, "height": 70 }
+    },
+    {
+      "key": "package",
+      "name": "包",
+      "category": "uml",
+      "file": "shapes/package.json",
+      "defaultSize": { "width": 160, "height": 100 }
+    }
+  ]
+}
